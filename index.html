@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Quiz</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef4ff;
+  padding: 20px;
+}
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+}
+h1 { color: #2457a7; text-align: center; }
+.question {
+  margin: 20px 0;
+  padding: 12px;
+  background: #f3f6fc;
+  border-radius: 8px;
+}
+button {
+  background: #2457a7;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>English Quiz</h1>
+<p>Choose the correct answer.</p>
+<form id="quiz">
+<div id="questions"></div>
+<button type="button" onclick="checkAnswers()">Submit Answers</button>
+</form>
+<h2 id="result"></h2>
+</div>
+
+<script>
+const quiz = [
+["What is the opposite of Hot?",["Cold","Warm","Big"],0],
+["What is the plural of Child?",["Childs","Children","Childes"],1],
+["Choose the correct sentence.",["She go to school.","She goes to school.","She going school."],1],
+["What is the past tense of Go?",["Goed","Gone","Went"],2],
+["Which one is a noun?",["Run","Teacher","Beautiful"],1],
+["What is the opposite of Happy?",["Sad","Good","Glad"],0],
+["Which article comes before apple?",["A","An","The"],1],
+["What is the plural of Book?",["Bookes","Books","Bookies"],1],
+["Which one is a verb?",["Run","Table","Blue"],0],
+["What is the opposite of Big?",["Tall","Small","Long"],1],
+["Choose the correct sentence.",["I is a student.","I am a student.","I are student."],1],
+["What is the past tense of Eat?",["Eated","Eating","Ate"],2],
+["Which one is an adjective?",["Beautiful","Quickly","Run"],0],
+["Choose the correct sentence.",["They is happy.","They am happy.","They are happy."],2]
+];
+
+const area = document.getElementById("questions");
+
+quiz.forEach((q,i) => {
+  let html = `<div class="question"><p><b>${i+1}. ${q[0]}</b></p>`;
+  q[1].forEach((option,j) => {
+    html += `<label><input type="radio" name="q${i}" value="${j}"> ${option}</label><br>`;
+  });
+  html += "</div>";
+  area.innerHTML += html;
+});
+
+function checkAnswers() {
+  let score = 0;
+  quiz.forEach((q,i) => {
+    const answer = document.querySelector(`input[name="q${i}"]:checked`);
+    if(answer && Number(answer.value) === q[2]) score++;
+  });
+  document.getElementById("result").textContent =
+    "Your score: " + score + " / " + quiz.length;
+}
+</script>
+</body>
+</html>
